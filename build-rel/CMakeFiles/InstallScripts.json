@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/larp/code/projects/compiler/build-rel/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

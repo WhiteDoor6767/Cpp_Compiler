@@ -1,0 +1,18 @@
+# ninja log v7
+1	1861	1797938363850255339	CMakeFiles/x64c_core.dir/src/lexer.cpp.o	7b0e4ef439cc8653
+3	5343	1797938363853170502	CMakeFiles/x64c_core.dir/src/opt.cpp.o	13d5c9cf04fef47d
+4	5358	1797938363854255301	CMakeFiles/x64c_core.dir/src/regalloc.cpp.o	768cee8822f8495
+8	6378	1797938363857255272	CMakeFiles/x64c.dir/src/main.cpp.o	61acd6d33985c9a9
+10	9157	1797938363860255244	CMakeFiles/x64c_tests.dir/tests/part1_test.cpp.o	11e4f8e980e041b6
+1862	9861	1797938365715237541	CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o	6157dcadd3d5a793
+6	10239	1797938363855255291	CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o	a3c717d3010caca4
+2	10328	1797938363851255330	CMakeFiles/x64c_core.dir/src/parser.cpp.o	a1621339b34bcf26
+2	10703	1797938363852297118	CMakeFiles/x64c_core.dir/src/sema.cpp.o	45bd86cd77c52824
+5344	11677	1797938369193736546	CMakeFiles/x64c_tests.dir/tests/part3_test.cpp.o	c7639654ad8be80f
+7	11923	1797938363856255282	CMakeFiles/x64c_core.dir/src/jit.cpp.o	499ac7c7a86b8083
+3	7883	1797938460797330229	CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o	3f1d09b9f5e0e98
+7883	7967	1797938468676255052	libx64c_core.a	7c0084f77db60935
+7967	8084	1797938468760254250	x64c	99904285b796df7b
+7967	8127	1797938468918252743	x64c_tests	2ebd99d52563cbab
+7967	8127	1797938468918252743	x64c_tests_e3b0c442_tests.cmake	2ebd99d52563cbab
+7967	8127	1797938468918252743	/home/larp/code/projects/compiler/build-rel/x64c_tests_e3b0c442_tests.cmake	2ebd99d52563cbab

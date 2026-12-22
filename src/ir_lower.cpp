@@ -87,9 +87,11 @@ public:
             lower_stmt(s);
         }
 
+        #ifndef NDEBUG
         for (const BasicBlock& bb : fn_.blocks) {
             assert(bb.has_term && "every reachable block must be terminated after lowering");
         }
+        #endif
         return std::move(fn_);
     }
 

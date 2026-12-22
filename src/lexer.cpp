@@ -20,6 +20,7 @@ constexpr bool is_ident_cont(char c) noexcept {
 
 constexpr TokenKind classify_keyword(std::string_view lex) noexcept {
     if (lex == "fn") return TokenKind::KwFn;
+    if (lex == "extern") return TokenKind::KwExtern;
     if (lex == "let") return TokenKind::KwLet;
     if (lex == "return") return TokenKind::KwReturn;
     if (lex == "if") return TokenKind::KwIf;
@@ -27,6 +28,7 @@ constexpr TokenKind classify_keyword(std::string_view lex) noexcept {
     if (lex == "while") return TokenKind::KwWhile;
     if (lex == "i64") return TokenKind::KwI64;
     if (lex == "bool") return TokenKind::KwBool;
+    if (lex == "str") return TokenKind::KwStr;
     if (lex == "true") return TokenKind::KwTrue;
     if (lex == "false") return TokenKind::KwFalse;
     return TokenKind::Ident;
@@ -124,6 +126,58 @@ Token Lexer::lex_number(uint32_t start_line, uint32_t start_col) noexcept {
     };
 }
 
+Token Lexer::lex_string(uint32_t start_line, uint32_t start_col) noexcept {
+    const size_t content_start = pos_;
+    bool valid = true;
+
+    while (!at_end()) {
+        const char c = peek();
+        if (c == '"') {
+            const std::string_view lex = src_.substr(content_start, pos_ - content_start);
+            advance();
+            if (!valid) {
+                return Token{
+                    .kind = TokenKind::Invalid,
+                    .lexeme = src_.substr(content_start - 1, pos_ - (content_start - 1)),
+                    .int_value = 0,
+                    .line = start_line,
+                    .col = start_col,
+                };
+            }
+            return Token{
+                .kind = TokenKind::StringLit,
+                .lexeme = lex,
+                .int_value = 0,
+                .line = start_line,
+                .col = start_col,
+            };
+        }
+        if (c == '\n' || c == '\r') {
+            break;
+        }
+        if (c == '\\') {
+            advance();
+            if (at_end()) {
+                break;
+            }
+            const char esc = advance();
+            if (esc != 'n' && esc != 't' && esc != 'r' && esc != '\\' && esc != '"') {
+                valid = false;
+            }
+            continue;
+        }
+        advance();
+    }
+
+    return Token{
+        .kind = TokenKind::Invalid,
+        .lexeme = src_.substr(content_start - 1, pos_ - (content_start - 1)),
+        .int_value = 0,
+        .line = start_line,
+        .col = start_col,
+    };
+}
+
 Token Lexer::next() noexcept {
     skip_whitespace_and_comments();
     if (at_end()) {
@@ -147,6 +201,7 @@ Token Lexer::next() noexcept {
     };
 
     switch (c) {
+    case '"': return lex_string(start_line, start_col);
     case '(': return make_tok(TokenKind::LParen);
     case ')': return make_tok(TokenKind::RParen);
     case '{': return make_tok(TokenKind::LBrace);
@@ -158,6 +213,13 @@ Token Lexer::next() noexcept {
     case '*': return make_tok(TokenKind::Star);
     case '/': return make_tok(TokenKind::Slash);
     case '%': return make_tok(TokenKind::Percent);
+    case '.':
+        if (peek() == '.' && peek(1) == '.') {
+            advance();
+            advance();
+            return make_tok(TokenKind::Ellipsis);
+        }
+        return make_tok(TokenKind::Invalid);
     case '-':
         if (peek() == '>') {
             advance();

@@ -1,0 +1,60 @@
+{
+  "tests": 6,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "ArenaTest",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "MultiBlockAndAlignment",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "name": "LexerTest",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "MaximalMunchAndInvalidNumbers",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "name": "EndToEndTest",
+      "tests": 3,
+      "testsuite": [
+        {
+          "name": "ArithmeticAndPrecedence",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 100
+        },
+        {
+          "name": "LocalsShadowingAndComparisons",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 106
+        },
+        {
+          "name": "ShortCircuitPreventsDivideByZero",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "name": "DiagnosticsTest",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "RejectsSemanticErrors",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
+          "line": 135
+        }
+      ]
+    }
+  ]
+}

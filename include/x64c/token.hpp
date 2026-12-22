@@ -10,9 +10,11 @@ enum class TokenKind : uint8_t {
     Invalid,
 
     IntLit,
+    StringLit,
     Ident,
 
     KwFn,
+    KwExtern,
     KwLet,
     KwReturn,
     KwIf,
@@ -20,6 +22,7 @@ enum class TokenKind : uint8_t {
     KwWhile,
     KwI64,
     KwBool,
+    KwStr,
     KwTrue,
     KwFalse,
 
@@ -31,6 +34,7 @@ enum class TokenKind : uint8_t {
     Semi,
     Comma,
     Arrow,
+    Ellipsis,
 
     Assign,
     Plus,
@@ -62,8 +66,10 @@ struct Token {
     case TokenKind::Eof: return "Eof";
     case TokenKind::Invalid: return "Invalid";
     case TokenKind::IntLit: return "IntLit";
+    case TokenKind::StringLit: return "StringLit";
     case TokenKind::Ident: return "Ident";
     case TokenKind::KwFn: return "fn";
+    case TokenKind::KwExtern: return "extern";
     case TokenKind::KwLet: return "let";
     case TokenKind::KwReturn: return "return";
     case TokenKind::KwIf: return "if";
@@ -71,6 +77,7 @@ struct Token {
     case TokenKind::KwWhile: return "while";
     case TokenKind::KwI64: return "i64";
     case TokenKind::KwBool: return "bool";
+    case TokenKind::KwStr: return "str";
     case TokenKind::KwTrue: return "true";
     case TokenKind::KwFalse: return "false";
     case TokenKind::LParen: return "(";
@@ -81,6 +88,7 @@ struct Token {
     case TokenKind::Semi: return ";";
     case TokenKind::Comma: return ",";
     case TokenKind::Arrow: return "->";
+    case TokenKind::Ellipsis: return "...";
     case TokenKind::Assign: return "=";
     case TokenKind::Plus: return "+";
     case TokenKind::Minus: return "-";

@@ -1,0 +1,165 @@
+Start testing: Dec 22 11:24 IST
+----------------------------------------------------------
+1/6 Testing: ArenaTest.MultiBlockAndAlignment
+1/6 Test: ArenaTest.MultiBlockAndAlignment
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=ArenaTest.MultiBlockAndAlignment" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"ArenaTest.MultiBlockAndAlignment" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = ArenaTest.MultiBlockAndAlignment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ArenaTest
+[ RUN      ] ArenaTest.MultiBlockAndAlignment
+[       OK ] ArenaTest.MultiBlockAndAlignment (0 ms)
+[----------] 1 test from ArenaTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ArenaTest.MultiBlockAndAlignment" end time: Dec 22 11:24 IST
+"ArenaTest.MultiBlockAndAlignment" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/6 Testing: LexerTest.MaximalMunchAndInvalidNumbers
+2/6 Test: LexerTest.MaximalMunchAndInvalidNumbers
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=LexerTest.MaximalMunchAndInvalidNumbers" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"LexerTest.MaximalMunchAndInvalidNumbers" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = LexerTest.MaximalMunchAndInvalidNumbers
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from LexerTest
+[ RUN      ] LexerTest.MaximalMunchAndInvalidNumbers
+[       OK ] LexerTest.MaximalMunchAndInvalidNumbers (0 ms)
+[----------] 1 test from LexerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"LexerTest.MaximalMunchAndInvalidNumbers" end time: Dec 22 11:24 IST
+"LexerTest.MaximalMunchAndInvalidNumbers" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/6 Testing: EndToEndTest.ArithmeticAndPrecedence
+3/6 Test: EndToEndTest.ArithmeticAndPrecedence
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.ArithmeticAndPrecedence" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"EndToEndTest.ArithmeticAndPrecedence" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = EndToEndTest.ArithmeticAndPrecedence
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndTest
+[ RUN      ] EndToEndTest.ArithmeticAndPrecedence
+[       OK ] EndToEndTest.ArithmeticAndPrecedence (84 ms)
+[----------] 1 test from EndToEndTest (84 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (84 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndTest.ArithmeticAndPrecedence" end time: Dec 22 11:24 IST
+"EndToEndTest.ArithmeticAndPrecedence" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/6 Testing: EndToEndTest.LocalsShadowingAndComparisons
+4/6 Test: EndToEndTest.LocalsShadowingAndComparisons
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.LocalsShadowingAndComparisons" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"EndToEndTest.LocalsShadowingAndComparisons" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = EndToEndTest.LocalsShadowingAndComparisons
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndTest
+[ RUN      ] EndToEndTest.LocalsShadowingAndComparisons
+[       OK ] EndToEndTest.LocalsShadowingAndComparisons (26 ms)
+[----------] 1 test from EndToEndTest (26 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (27 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndTest.LocalsShadowingAndComparisons" end time: Dec 22 11:24 IST
+"EndToEndTest.LocalsShadowingAndComparisons" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/6 Testing: EndToEndTest.ShortCircuitPreventsDivideByZero
+5/6 Test: EndToEndTest.ShortCircuitPreventsDivideByZero
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.ShortCircuitPreventsDivideByZero" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"EndToEndTest.ShortCircuitPreventsDivideByZero" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = EndToEndTest.ShortCircuitPreventsDivideByZero
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EndToEndTest
+[ RUN      ] EndToEndTest.ShortCircuitPreventsDivideByZero
+[       OK ] EndToEndTest.ShortCircuitPreventsDivideByZero (25 ms)
+[----------] 1 test from EndToEndTest (25 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (26 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"EndToEndTest.ShortCircuitPreventsDivideByZero" end time: Dec 22 11:24 IST
+"EndToEndTest.ShortCircuitPreventsDivideByZero" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/6 Testing: DiagnosticsTest.RejectsSemanticErrors
+6/6 Test: DiagnosticsTest.RejectsSemanticErrors
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=DiagnosticsTest.RejectsSemanticErrors" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"DiagnosticsTest.RejectsSemanticErrors" start time: Dec 22 11:24 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = DiagnosticsTest.RejectsSemanticErrors
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DiagnosticsTest
+[ RUN      ] DiagnosticsTest.RejectsSemanticErrors
+[       OK ] DiagnosticsTest.RejectsSemanticErrors (1 ms)
+[----------] 1 test from DiagnosticsTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DiagnosticsTest.RejectsSemanticErrors" end time: Dec 22 11:24 IST
+"DiagnosticsTest.RejectsSemanticErrors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 11:24 IST

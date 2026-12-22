@@ -1,0 +1,7 @@
+ArenaTest.MultiBlockAndAlignment 1 0.0197196
+LexerTest.MaximalMunchAndInvalidNumbers 1 0.0166579
+EndToEndTest.ArithmeticAndPrecedence 1 0.102967
+EndToEndTest.LocalsShadowingAndComparisons 1 0.0411671
+EndToEndTest.ShortCircuitPreventsDivideByZero 1 0.0437516
+DiagnosticsTest.RejectsSemanticErrors 1 0.0198143
+---

@@ -22,6 +22,7 @@ private:
 
     [[nodiscard]] Token lex_ident_or_keyword(uint32_t start_line, uint32_t start_col) noexcept;
     [[nodiscard]] Token lex_number(uint32_t start_line, uint32_t start_col) noexcept;
+    [[nodiscard]] Token lex_string(uint32_t start_line, uint32_t start_col) noexcept;
 
     std::string_view src_;
     size_t pos_ = 0;

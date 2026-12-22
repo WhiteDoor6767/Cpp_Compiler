@@ -1,0 +1,5 @@
+if(EXISTS "/home/larp/code/projects/compiler/build/x64c_tests_e3b0c442_tests.cmake")
+  include("/home/larp/code/projects/compiler/build/x64c_tests_e3b0c442_tests.cmake")
+else()
+  add_test(x64c_tests_NOT_BUILT x64c_tests_NOT_BUILT)
+endif()

@@ -10,6 +10,7 @@ namespace x64c {
 enum class TypeKind : uint8_t {
     I64,
     Bool,
+    Str,
 };
 
 enum class UnaryOp : uint8_t {
@@ -37,9 +38,11 @@ struct Expr {
     enum class Kind : uint8_t {
         IntLit,
         BoolLit,
+        StrLit,
         Var,
         Unary,
         Binary,
+        Call,
     };
 
     struct UnaryData {
@@ -53,12 +56,19 @@ struct Expr {
         Expr* rhs;
     };
 
+    struct CallData {
+        std::string_view callee;
+        std::span<Expr*> args;
+    };
+
     union Payload {
         int64_t int_val = 0;
         bool bool_val;
+        std::string_view str_val;
         std::string_view var_name;
         UnaryData unary;
         BinaryData binary;
+        CallData call;
     };
 
     Kind kind = Kind::IntLit;
@@ -76,6 +86,8 @@ struct Stmt {
         Return,
         ExprStmt,
         Block,
+        If,
+        While,
     };
 
     struct LetData {
@@ -101,12 +113,25 @@ struct Stmt {
         std::span<Stmt*> stmts;
     };
 
+    struct IfData {
+        Expr* cond;
+        Stmt* then_branch;
+        Stmt* else_branch;
+    };
+
+    struct WhileData {
+        Expr* cond;
+        Stmt* body;
+    };
+
     union Payload {
         ExprData expr_stmt{};
         LetData let;
         AssignData assign;
         ReturnData ret;
         BlockData block;
+        IfData if_stmt;
+        WhileData while_stmt;
     };
 
     Kind kind = Kind::ExprStmt;
@@ -129,6 +154,8 @@ struct FnDecl {
     std::span<Param> params;
     TypeKind return_type;
     Stmt* body;
+    bool is_extern = false;
+    bool is_variadic = false;
     uint32_t line;
     uint32_t col;
 };

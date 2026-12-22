@@ -1,8 +1,10 @@
 #include "x64c/codegen_x64.hpp"
+#include "x64c/regalloc.hpp"
 
 #include <algorithm>
 #include <array>
 #include <format>
+#include <ranges>
 
 namespace x64c {
 
@@ -11,10 +13,6 @@ namespace {
 constexpr std::array<std::string_view, 6> kArgRegs = {
     "rdi", "rsi", "rdx", "rcx", "r8", "r9",
 };
-
-constexpr size_t slot_offset(VReg reg) noexcept {
-    return (static_cast<size_t>(reg) + 1) * 8;
-}
 
 std::string block_label(std::string_view fn_name, std::string_view bb_label) {
     return std::format(".L_{}_{}", fn_name, bb_label);
@@ -29,6 +27,36 @@ std::string_view cond_set_mnemonic(IROp op) noexcept {
     case IROp::Gt: return "setg";
     case IROp::Ge: return "setge";
     default: return "sete";
+    }
+}
+
+void emit_load(std::string_view dst_reg,
+               VReg v,
+               const RegAllocation& alloc,
+               std::string& out) {
+    const VRegLoc& loc = alloc.locs[v];
+    if (loc.kind == VRegLoc::Kind::Reg) {
+        const std::string_view src_reg = phys_reg_name(loc.reg);
+        if (src_reg != dst_reg) {
+            out += std::format("    mov {}, {}\n", dst_reg, src_reg);
+        }
+    } else if (loc.kind == VRegLoc::Kind::Spill) {
+        out += std::format("    mov {}, [rbp - {}]\n", dst_reg, loc.spill_offset);
+    }
+}
+
+void emit_store(VReg v,
+                std::string_view src_reg,
+                const RegAllocation& alloc,
+                std::string& out) {
+    const VRegLoc& loc = alloc.locs[v];
+    if (loc.kind == VRegLoc::Kind::Reg) {
+        const std::string_view dst_reg = phys_reg_name(loc.reg);
+        if (dst_reg != src_reg) {
+            out += std::format("    mov {}, {}\n", dst_reg, src_reg);
+        }
+    } else if (loc.kind == VRegLoc::Kind::Spill) {
+        out += std::format("    mov [rbp - {}], {}\n", loc.spill_offset, src_reg);
     }
 }
 
@@ -47,35 +75,54 @@ void emit_rodata(const IRProgram& program, std::string& out) {
     }
 }
 
-void emit_inst(const IRInst& inst, std::string& out) {
+void emit_inst(const IRInst& inst, const RegAllocation& alloc, std::string& out) {
+    const VRegLoc& dst_loc = alloc.locs[inst.dst];
+
     switch (inst.op) {
     case IROp::ConstI64:
-        out += std::format("    mov rax, {}\n", inst.imm);
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        if (dst_loc.kind == VRegLoc::Kind::Reg) {
+            out += std::format("    mov {}, {}\n", phys_reg_name(dst_loc.reg), inst.imm);
+        } else if (dst_loc.kind == VRegLoc::Kind::Spill) {
+            out += std::format("    mov rax, {}\n", inst.imm);
+            out += std::format("    mov [rbp - {}], rax\n", dst_loc.spill_offset);
+        }
         return;
 
     case IROp::ConstStr:
-        out += std::format("    lea rax, [rip + .L_str_{}]\n", inst.str_id);
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        if (dst_loc.kind == VRegLoc::Kind::Reg) {
+            out += std::format("    lea {}, [rip + .L_str_{}]\n",
+                               phys_reg_name(dst_loc.reg), inst.str_id);
+        } else if (dst_loc.kind == VRegLoc::Kind::Spill) {
+            out += std::format("    lea rax, [rip + .L_str_{}]\n", inst.str_id);
+            out += std::format("    mov [rbp - {}], rax\n", dst_loc.spill_offset);
+        }
         return;
 
     case IROp::Copy:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.src1));
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        if (dst_loc.kind == VRegLoc::Kind::Reg) {
+            emit_load(phys_reg_name(dst_loc.reg), inst.src1, alloc, out);
+        } else if (dst_loc.kind == VRegLoc::Kind::Spill) {
+            if (alloc.locs[inst.src1].kind == VRegLoc::Kind::Reg) {
+                emit_store(inst.dst, phys_reg_name(alloc.locs[inst.src1].reg), alloc, out);
+            } else {
+                emit_load("rax", inst.src1, alloc, out);
+                emit_store(inst.dst, "rax", alloc, out);
+            }
+        }
         return;
 
     case IROp::Neg:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.src1));
+        emit_load("rax", inst.src1, alloc, out);
         out += "    neg rax\n";
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        emit_store(inst.dst, "rax", alloc, out);
         return;
 
     case IROp::Not:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.src1));
+        emit_load("rax", inst.src1, alloc, out);
         out += "    cmp rax, 0\n";
         out += "    sete al\n";
         out += "    movzx rax, al\n";
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        emit_store(inst.dst, "rax", alloc, out);
         return;
 
     case IROp::Add:
@@ -83,8 +130,8 @@ void emit_inst(const IRInst& inst, std::string& out) {
     case IROp::Mul:
     case IROp::Div:
     case IROp::Mod:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.src1));
-        out += std::format("    mov rcx, [rbp - {}]\n", slot_offset(inst.src2));
+        emit_load("rax", inst.src1, alloc, out);
+        emit_load("rcx", inst.src2, alloc, out);
         if (inst.op == IROp::Add) out += "    add rax, rcx\n";
         if (inst.op == IROp::Sub) out += "    sub rax, rcx\n";
         if (inst.op == IROp::Mul) out += "    imul rax, rcx\n";
@@ -97,7 +144,7 @@ void emit_inst(const IRInst& inst, std::string& out) {
             out += "    idiv rcx\n";
             out += "    mov rax, rdx\n";
         }
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        emit_store(inst.dst, "rax", alloc, out);
         return;
 
     case IROp::Eq:
@@ -106,12 +153,12 @@ void emit_inst(const IRInst& inst, std::string& out) {
     case IROp::Le:
     case IROp::Gt:
     case IROp::Ge:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.src1));
-        out += std::format("    mov rcx, [rbp - {}]\n", slot_offset(inst.src2));
+        emit_load("rax", inst.src1, alloc, out);
+        emit_load("rcx", inst.src2, alloc, out);
         out += "    cmp rax, rcx\n";
         out += std::format("    {} al\n", cond_set_mnemonic(inst.op));
         out += "    movzx rax, al\n";
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        emit_store(inst.dst, "rax", alloc, out);
         return;
 
     case IROp::Call: {
@@ -124,12 +171,12 @@ void emit_inst(const IRInst& inst, std::string& out) {
             out += "    sub rsp, 8\n";
         }
         for (size_t i = n_args; i > kArgRegs.size(); --i) {
-            out += std::format("    mov rax, [rbp - {}]\n", slot_offset(inst.args[i - 1]));
+            emit_load("rax", inst.args[i - 1], alloc, out);
             out += "    push rax\n";
         }
         const size_t reg_args = std::min(n_args, kArgRegs.size());
         for (size_t i = 0; i < reg_args; ++i) {
-            out += std::format("    mov {}, [rbp - {}]\n", kArgRegs[i], slot_offset(inst.args[i]));
+            emit_load(kArgRegs[i], inst.args[i], alloc, out);
         }
         if (inst.is_variadic_call) {
             out += "    xor eax, eax\n";
@@ -138,13 +185,16 @@ void emit_inst(const IRInst& inst, std::string& out) {
         if (pushed_bytes > 0) {
             out += std::format("    add rsp, {}\n", pushed_bytes);
         }
-        out += std::format("    mov [rbp - {}], rax\n", slot_offset(inst.dst));
+        emit_store(inst.dst, "rax", alloc, out);
         return;
     }
     }
 }
 
-void emit_terminator(const IRFunction& fn, const BasicBlock& bb, std::string& out) {
+void emit_terminator(const IRFunction& fn,
+                     const BasicBlock& bb,
+                     const RegAllocation& alloc,
+                     std::string& out) {
     switch (bb.term.kind) {
     case Terminator::Kind::Jump: {
         const BlockId target = bb.term.jump.target;
@@ -155,8 +205,13 @@ void emit_terminator(const IRFunction& fn, const BasicBlock& bb, std::string& ou
     }
     case Terminator::Kind::CondBr: {
         const auto& br = bb.term.cond_br;
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(br.cond));
-        out += "    cmp rax, 0\n";
+        const VRegLoc& loc = alloc.locs[br.cond];
+        if (loc.kind == VRegLoc::Kind::Reg) {
+            out += std::format("    cmp {}, 0\n", phys_reg_name(loc.reg));
+        } else {
+            emit_load("rax", br.cond, alloc, out);
+            out += "    cmp rax, 0\n";
+        }
         out += std::format("    jne {}\n",
                            block_label(fn.name, fn.blocks[br.true_target].label));
         if (br.false_target != bb.id + 1) {
@@ -166,7 +221,10 @@ void emit_terminator(const IRFunction& fn, const BasicBlock& bb, std::string& ou
         return;
     }
     case Terminator::Kind::Ret:
-        out += std::format("    mov rax, [rbp - {}]\n", slot_offset(bb.term.ret.val));
+        emit_load("rax", bb.term.ret.val, alloc, out);
+        for (PhysReg r : std::views::reverse(alloc.used_callee_saved)) {
+            out += std::format("    pop {}\n", phys_reg_name(r));
+        }
         out += "    mov rsp, rbp\n";
         out += "    pop rbp\n";
         out += "    ret\n";
@@ -175,8 +233,12 @@ void emit_terminator(const IRFunction& fn, const BasicBlock& bb, std::string& ou
 }
 
 void emit_function(const IRFunction& fn, std::string& out) {
-    const size_t raw_bytes = static_cast<size_t>(fn.next_vreg) * 8;
-    const size_t frame_bytes = (raw_bytes + 15) & ~size_t{15};
+    const LinearScanAllocator regalloc;
+    const RegAllocation alloc = regalloc.allocate(fn);
+
+    const size_t callee_bytes = alloc.used_callee_saved.size() * 8;
+    const size_t total_aligned = (alloc.spill_bytes + callee_bytes + 15) & ~size_t{15};
+    const size_t frame_bytes = total_aligned - callee_bytes;
 
     out += std::format(".globl {}\n", fn.name);
     out += std::format(".type {}, @function\n", fn.name);
@@ -186,25 +248,30 @@ void emit_function(const IRFunction& fn, std::string& out) {
     if (frame_bytes > 0) {
         out += std::format("    sub rsp, {}\n", frame_bytes);
     }
+    for (PhysReg r : alloc.used_callee_saved) {
+        out += std::format("    push {}\n", phys_reg_name(r));
+    }
 
-    // Save incoming System V ABI arguments into their parameter VReg slots.
     for (size_t i = 0; i < fn.params.size(); ++i) {
+        const VReg p_reg = fn.params[i];
+        if (alloc.locs[p_reg].kind == VRegLoc::Kind::Unassigned) {
+            continue;
+        }
         if (i < kArgRegs.size()) {
-            out += std::format("    mov [rbp - {}], {}\n",
-                               slot_offset(fn.params[i]), kArgRegs[i]);
+            emit_store(p_reg, kArgRegs[i], alloc, out);
         } else {
             const size_t caller_offset = 16 + (i - kArgRegs.size()) * 8;
             out += std::format("    mov rax, [rbp + {}]\n", caller_offset);
-            out += std::format("    mov [rbp - {}], rax\n", slot_offset(fn.params[i]));
+            emit_store(p_reg, "rax", alloc, out);
         }
     }
 
     for (const BasicBlock& bb : fn.blocks) {
         out += std::format("{}:\n", block_label(fn.name, bb.label));
         for (const IRInst& inst : bb.insts) {
-            emit_inst(inst, out);
+            emit_inst(inst, alloc, out);
         }
-        emit_terminator(fn, bb, out);
+        emit_terminator(fn, bb, alloc, out);
     }
 }
 

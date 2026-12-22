@@ -4,6 +4,7 @@
 #include <array>
 #include <cstdint>
 #include <limits>
+#include <utility>
 #include <vector>
 
 namespace x64c {
@@ -283,7 +284,7 @@ RegAllocation LinearScanAllocator::allocate(const IRFunction& fn) const {
 
     for (const LiveInterval& iv : result.intervals) {
         // Expire intervals that ended at or before `iv.start`.
-        std::erase_if(active, [&](<const ActiveEntry& act>) {
+        std::erase_if(active, [&](const ActiveEntry& act) {
             if (act.end <= iv.start) {
                 reg_in_use[static_cast<size_t>(act.reg)] = false;
                 return true;

@@ -26,12 +26,18 @@ add_library(x64c_core
     src/parser.cpp
     src/sema.cpp
     src/ir_lower.cpp
+    src/opt.cpp
+    src/regalloc.cpp
     src/codegen_x64.cpp
+    src/jit.cpp
 )
 target_include_directories(x64c_core PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
-target_link_libraries(x64c_core PUBLIC x64c_warnings)
+target_link_libraries(x64c_core PUBLIC
+    x64c_warnings
+    ${CMAKE_DL_LIBS}
+)
 
 add_executable(x64c src/main.cpp)
 target_link_libraries(x64c PRIVATE x64c_core)
@@ -42,6 +48,7 @@ if(BUILD_TESTING)
     add_executable(x64c_tests
         tests/part1_test.cpp
         tests/part2_test.cpp
+        tests/part3_test.cpp
     )
     target_link_libraries(x64c_tests PRIVATE x64c_core GTest::gtest_main)
     include(GoogleTest)

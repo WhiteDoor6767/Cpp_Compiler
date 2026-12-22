@@ -1,7 +1,9 @@
 #include "x64c/arena.hpp"
 #include "x64c/codegen_x64.hpp"
+#include "x64c/ir.hpp"
 #include "x64c/lexer.hpp"
 #include "x64c/parser.hpp"
+#include "x64c/sema.hpp"
 
 #include <gtest/gtest.h>
 
@@ -42,8 +44,18 @@ int compile_and_run(std::string_view src) {
     EXPECT_TRUE(prog.has_value()) << (prog ? "" : prog.error().message);
     if (!prog) return -1;
 
+    x64c::Sema sema;
+    auto sem = sema.check(*prog);
+    EXPECT_TRUE(sem.has_value()) << (sem ? "" : sem.error().message);
+    if (!sem) return -1;
+
+    x64c::IRLower lowerer;
+    auto ir = lowerer.lower(*prog);
+    EXPECT_TRUE(ir.has_value()) << (ir ? "" : ir.error().message);
+    if (!ir) return -1;
+
     x64c::CodegenX64 cg;
-    auto asm_src = cg.emit(*prog);
+    auto asm_src = cg.emit(*ir);
     EXPECT_TRUE(asm_src.has_value()) << (asm_src ? "" : asm_src.error().message);
     if (!asm_src) return -1;
 
@@ -138,8 +150,8 @@ TEST(DiagnosticsTest, RejectsSemanticErrors) {
         x64c::Parser p(src, arena);
         auto prog = p.parse_program();
         if (!prog) return true;
-        x64c::CodegenX64 cg;
-        return !cg.emit(*prog).has_value();
+        x64c::Sema sema;
+        return !sema.check(*prog).has_value();
     };
 
     EXPECT_TRUE(rejects("fn main() -> i64 { return 1 + true; }"));

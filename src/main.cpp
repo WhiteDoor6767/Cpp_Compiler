@@ -1,6 +1,8 @@
 #include "x64c/arena.hpp"
 #include "x64c/codegen_x64.hpp"
+#include "x64c/ir.hpp"
 #include "x64c/parser.hpp"
+#include "x64c/sema.hpp"
 
 #include <cstdio>
 #include <filesystem>
@@ -47,17 +49,20 @@ int assemble_and_link(const std::filesystem::path& asm_path,
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cerr << "usage: x64c <input.src> [-o <output>] [--emit-asm]\n";
+        std::cerr << "usage: x64c <input.src> [-o <output>] [--emit-ir] [--emit-asm]\n";
         return 2;
     }
 
     std::filesystem::path input_path;
     std::filesystem::path output_path = "a.out";
+    bool emit_ir_only = false;
     bool emit_asm_only = false;
 
     for (int i = 1; i < argc; ++i) {
         std::string_view arg = argv[i];
-        if (arg == "--emit-asm") {
+        if (arg == "--emit-ir") {
+            emit_ir_only = true;
+        } else if (arg == "--emit-asm") {
             emit_asm_only = true;
         } else if (arg == "-o") {
             if (i + 1 >= argc) {
@@ -97,8 +102,30 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    x64c::Sema sema;
+    if (auto res = sema.check(*prog); !res) {
+        const auto& err = res.error();
+        std::cerr << input_path.string() << ":" << err.line << ":" << err.col
+                  << ": semantic error: " << err.message << '\n';
+        return 1;
+    }
+
+    x64c::IRLower lowerer;
+    auto ir = lowerer.lower(*prog);
+    if (!ir) {
+        const auto& err = ir.error();
+        std::cerr << input_path.string() << ":" << err.line << ":" << err.col
+                  << ": lowering error: " << err.message << '\n';
+        return 1;
+    }
+
+    if (emit_ir_only) {
+        std::cout << x64c::dump_ir(*ir);
+        return 0;
+    }
+
     x64c::CodegenX64 codegen;
-    auto asm_src = codegen.emit(*prog);
+    auto asm_src = codegen.emit(*ir);
     if (!asm_src) {
         const auto& err = asm_src.error();
         std::cerr << input_path.string() << ":" << err.line << ":" << err.col

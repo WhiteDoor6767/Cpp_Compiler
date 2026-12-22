@@ -225,7 +225,7 @@ bool propagate_copies(IRFunction& fn, OptStats& stats) {
     for (BasicBlock& bb : fn.blocks) {
         std::unordered_map<VReg, VReg> copies;
 
-        auto rewrite_use = [&](<VReg& reg>) {
+        auto rewrite_use = [&](VReg& reg) {
             if (reg == kInvalidVReg) return;
             const VReg root = resolve_copy(copies, reg);
             if (root != reg) {
@@ -268,7 +268,7 @@ bool propagate_copies(IRFunction& fn, OptStats& stats) {
 
             // Kill both `dst`'s old alias and any alias pointing TO `dst`'s old value.
             copies.erase(inst.dst);
-            std::erase_if(copies, [&](<const auto& kv>) { return kv.second == inst.dst; });
+            std::erase_if(copies, [&](const auto& kv) { return kv.second == inst.dst; });
 
             if (inst.op == IROp::Copy && inst.dst != inst.src1) {
                 copies[inst.dst] = inst.src1;
@@ -296,7 +296,7 @@ bool prune_unreachable_blocks(IRFunction& fn, OptStats& stats) {
         stack.pop_back();
         const BasicBlock& bb = fn.blocks[id];
 
-        auto visit = [&](<BlockId target>) {
+        auto visit = [&](BlockId target) {
             if (!reachable[target]) {
                 reachable[target] = true;
                 stack.push_back(target);

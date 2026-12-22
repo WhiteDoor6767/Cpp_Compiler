@@ -1,6 +1,6 @@
 #pragma once
 
-#include "x64c/ast.hpp"
+#include "x64c/ir.hpp"
 
 #include <cstdint>
 #include <expected>
@@ -16,7 +16,7 @@ struct CodegenError {
 
 class CodegenX64 {
 public:
-    [[nodiscard]] std::expected<std::string, CodegenError> emit(const Program& program);
+    [[nodiscard]] std::expected<std::string, CodegenError> emit(const IRProgram& program);
 };
 
 } // namespace x64c

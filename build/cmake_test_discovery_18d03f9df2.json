@@ -1,5 +1,5 @@
 {
-  "tests": 6,
+  "tests": 12,
   "name": "AllTests",
   "testsuites": [
     {
@@ -9,7 +9,7 @@
         {
           "name": "MultiBlockAndAlignment",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 72
+          "line": 84
         }
       ]
     },
@@ -20,7 +20,7 @@
         {
           "name": "MaximalMunchAndInvalidNumbers",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 84
+          "line": 96
         }
       ]
     },
@@ -31,17 +31,17 @@
         {
           "name": "ArithmeticAndPrecedence",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 100
+          "line": 112
         },
         {
           "name": "LocalsShadowingAndComparisons",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 106
+          "line": 118
         },
         {
           "name": "ShortCircuitPreventsDivideByZero",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 122
+          "line": 134
         }
       ]
     },
@@ -52,7 +52,61 @@
         {
           "name": "RejectsSemanticErrors",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part1_test.cpp",
-          "line": 135
+          "line": 147
+        }
+      ]
+    },
+    {
+      "name": "Part2ControlFlow",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "IfElseAndElseIf",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 112
+        },
+        {
+          "name": "WhileLoopAndEarlyReturn",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "name": "Part2FunctionsAndABI",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "RecursiveFibonacci",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 165
+        },
+        {
+          "name": "SevenAndEightArgsStackAlignment",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 180
+        }
+      ]
+    },
+    {
+      "name": "Part2ExternLibc",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "PrintfAndStringsWork",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "name": "Part2Diagnostics",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "RejectsInvalidControlFlowAndCalls",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
+          "line": 214
         }
       ]
     }

@@ -40,8 +40,8 @@ void emit_rodata(const IRProgram& program, std::string& out) {
     for (size_t i = 0; i < program.strings.size(); ++i) {
         out += std::format(".L_str_{}:\n", i);
         out += "    .byte ";
-        for (unsigned char byte : program.strings[i]) {
-            out += std::format("0x{:02x}, ", byte);
+        for (char ch : program.strings[i]) {
+            out += std::format("0x{:02x}, ", static_cast<unsigned char>(ch));
         }
         out += "0x00\n";
     }

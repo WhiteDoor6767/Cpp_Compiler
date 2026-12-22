@@ -24,6 +24,8 @@ target_link_options(x64c_warnings INTERFACE
 add_library(x64c_core
     src/lexer.cpp
     src/parser.cpp
+    src/sema.cpp
+    src/ir_lower.cpp
     src/codegen_x64.cpp
 )
 target_include_directories(x64c_core PUBLIC
@@ -37,7 +39,10 @@ target_link_libraries(x64c PRIVATE x64c_core)
 include(CTest)
 if(BUILD_TESTING)
     find_package(GTest REQUIRED)
-    add_executable(x64c_tests tests/part1_test.cpp)
+    add_executable(x64c_tests
+        tests/part1_test.cpp
+        tests/part2_test.cpp
+    )
     target_link_libraries(x64c_tests PRIVATE x64c_core GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(x64c_tests)

@@ -13,6 +13,18 @@
 },
 {
   "directory": "/home/larp/code/projects/compiler/build",
+  "command": "/usr/bin/clang++ -I/home/larp/code/projects/compiler/include -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/x64c_core.dir/src/sema.cpp.o -c /home/larp/code/projects/compiler/src/sema.cpp",
+  "file": "/home/larp/code/projects/compiler/src/sema.cpp",
+  "output": "/home/larp/code/projects/compiler/build/CMakeFiles/x64c_core.dir/src/sema.cpp.o"
+},
+{
+  "directory": "/home/larp/code/projects/compiler/build",
+  "command": "/usr/bin/clang++ -I/home/larp/code/projects/compiler/include -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o -c /home/larp/code/projects/compiler/src/ir_lower.cpp",
+  "file": "/home/larp/code/projects/compiler/src/ir_lower.cpp",
+  "output": "/home/larp/code/projects/compiler/build/CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o"
+},
+{
+  "directory": "/home/larp/code/projects/compiler/build",
   "command": "/usr/bin/clang++ -I/home/larp/code/projects/compiler/include -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o -c /home/larp/code/projects/compiler/src/codegen_x64.cpp",
   "file": "/home/larp/code/projects/compiler/src/codegen_x64.cpp",
   "output": "/home/larp/code/projects/compiler/build/CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o"
@@ -28,5 +40,11 @@
   "command": "/usr/bin/clang++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/larp/code/projects/compiler/include -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/x64c_tests.dir/tests/part1_test.cpp.o -c /home/larp/code/projects/compiler/tests/part1_test.cpp",
   "file": "/home/larp/code/projects/compiler/tests/part1_test.cpp",
   "output": "/home/larp/code/projects/compiler/build/CMakeFiles/x64c_tests.dir/tests/part1_test.cpp.o"
+},
+{
+  "directory": "/home/larp/code/projects/compiler/build",
+  "command": "/usr/bin/clang++ -DGTEST_LINKED_AS_SHARED_LIBRARY=1 -I/home/larp/code/projects/compiler/include -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined -o CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o -c /home/larp/code/projects/compiler/tests/part2_test.cpp",
+  "file": "/home/larp/code/projects/compiler/tests/part2_test.cpp",
+  "output": "/home/larp/code/projects/compiler/build/CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o"
 }
 ]

@@ -1,10 +1,10 @@
-Start testing: Dec 22 11:24 IST
+Start testing: Dec 22 14:29 IST
 ----------------------------------------------------------
-1/6 Testing: ArenaTest.MultiBlockAndAlignment
-1/6 Test: ArenaTest.MultiBlockAndAlignment
+1/12 Testing: ArenaTest.MultiBlockAndAlignment
+1/12 Test: ArenaTest.MultiBlockAndAlignment
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=ArenaTest.MultiBlockAndAlignment" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"ArenaTest.MultiBlockAndAlignment" start time: Dec 22 11:24 IST
+"ArenaTest.MultiBlockAndAlignment" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -20,18 +20,18 @@ Note: Google Test filter = ArenaTest.MultiBlockAndAlignment
 [==========] 1 test from 1 test suite ran. (0 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.02 sec
+Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"ArenaTest.MultiBlockAndAlignment" end time: Dec 22 11:24 IST
+"ArenaTest.MultiBlockAndAlignment" end time: Dec 22 14:29 IST
 "ArenaTest.MultiBlockAndAlignment" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-2/6 Testing: LexerTest.MaximalMunchAndInvalidNumbers
-2/6 Test: LexerTest.MaximalMunchAndInvalidNumbers
+2/12 Testing: LexerTest.MaximalMunchAndInvalidNumbers
+2/12 Test: LexerTest.MaximalMunchAndInvalidNumbers
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=LexerTest.MaximalMunchAndInvalidNumbers" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"LexerTest.MaximalMunchAndInvalidNumbers" start time: Dec 22 11:24 IST
+"LexerTest.MaximalMunchAndInvalidNumbers" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -50,15 +50,15 @@ Note: Google Test filter = LexerTest.MaximalMunchAndInvalidNumbers
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"LexerTest.MaximalMunchAndInvalidNumbers" end time: Dec 22 11:24 IST
+"LexerTest.MaximalMunchAndInvalidNumbers" end time: Dec 22 14:29 IST
 "LexerTest.MaximalMunchAndInvalidNumbers" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/6 Testing: EndToEndTest.ArithmeticAndPrecedence
-3/6 Test: EndToEndTest.ArithmeticAndPrecedence
+3/12 Testing: EndToEndTest.ArithmeticAndPrecedence
+3/12 Test: EndToEndTest.ArithmeticAndPrecedence
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.ArithmeticAndPrecedence" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"EndToEndTest.ArithmeticAndPrecedence" start time: Dec 22 11:24 IST
+"EndToEndTest.ArithmeticAndPrecedence" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -67,25 +67,25 @@ Note: Google Test filter = EndToEndTest.ArithmeticAndPrecedence
 [----------] Global test environment set-up.
 [----------] 1 test from EndToEndTest
 [ RUN      ] EndToEndTest.ArithmeticAndPrecedence
-[       OK ] EndToEndTest.ArithmeticAndPrecedence (84 ms)
-[----------] 1 test from EndToEndTest (84 ms total)
+[       OK ] EndToEndTest.ArithmeticAndPrecedence (110 ms)
+[----------] 1 test from EndToEndTest (110 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (84 ms total)
+[==========] 1 test from 1 test suite ran. (110 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.10 sec
+Test time =   0.14 sec
 ----------------------------------------------------------
 Test Passed.
-"EndToEndTest.ArithmeticAndPrecedence" end time: Dec 22 11:24 IST
+"EndToEndTest.ArithmeticAndPrecedence" end time: Dec 22 14:29 IST
 "EndToEndTest.ArithmeticAndPrecedence" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-4/6 Testing: EndToEndTest.LocalsShadowingAndComparisons
-4/6 Test: EndToEndTest.LocalsShadowingAndComparisons
+4/12 Testing: EndToEndTest.LocalsShadowingAndComparisons
+4/12 Test: EndToEndTest.LocalsShadowingAndComparisons
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.LocalsShadowingAndComparisons" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"EndToEndTest.LocalsShadowingAndComparisons" start time: Dec 22 11:24 IST
+"EndToEndTest.LocalsShadowingAndComparisons" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -94,25 +94,25 @@ Note: Google Test filter = EndToEndTest.LocalsShadowingAndComparisons
 [----------] Global test environment set-up.
 [----------] 1 test from EndToEndTest
 [ RUN      ] EndToEndTest.LocalsShadowingAndComparisons
-[       OK ] EndToEndTest.LocalsShadowingAndComparisons (26 ms)
-[----------] 1 test from EndToEndTest (26 ms total)
+[       OK ] EndToEndTest.LocalsShadowingAndComparisons (41 ms)
+[----------] 1 test from EndToEndTest (41 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (27 ms total)
+[==========] 1 test from 1 test suite ran. (42 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.04 sec
+Test time =   0.06 sec
 ----------------------------------------------------------
 Test Passed.
-"EndToEndTest.LocalsShadowingAndComparisons" end time: Dec 22 11:24 IST
+"EndToEndTest.LocalsShadowingAndComparisons" end time: Dec 22 14:29 IST
 "EndToEndTest.LocalsShadowingAndComparisons" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-5/6 Testing: EndToEndTest.ShortCircuitPreventsDivideByZero
-5/6 Test: EndToEndTest.ShortCircuitPreventsDivideByZero
+5/12 Testing: EndToEndTest.ShortCircuitPreventsDivideByZero
+5/12 Test: EndToEndTest.ShortCircuitPreventsDivideByZero
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=EndToEndTest.ShortCircuitPreventsDivideByZero" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"EndToEndTest.ShortCircuitPreventsDivideByZero" start time: Dec 22 11:24 IST
+"EndToEndTest.ShortCircuitPreventsDivideByZero" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -121,25 +121,25 @@ Note: Google Test filter = EndToEndTest.ShortCircuitPreventsDivideByZero
 [----------] Global test environment set-up.
 [----------] 1 test from EndToEndTest
 [ RUN      ] EndToEndTest.ShortCircuitPreventsDivideByZero
-[       OK ] EndToEndTest.ShortCircuitPreventsDivideByZero (25 ms)
-[----------] 1 test from EndToEndTest (25 ms total)
+[       OK ] EndToEndTest.ShortCircuitPreventsDivideByZero (41 ms)
+[----------] 1 test from EndToEndTest (41 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (26 ms total)
+[==========] 1 test from 1 test suite ran. (41 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.04 sec
+Test time =   0.06 sec
 ----------------------------------------------------------
 Test Passed.
-"EndToEndTest.ShortCircuitPreventsDivideByZero" end time: Dec 22 11:24 IST
+"EndToEndTest.ShortCircuitPreventsDivideByZero" end time: Dec 22 14:29 IST
 "EndToEndTest.ShortCircuitPreventsDivideByZero" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-6/6 Testing: DiagnosticsTest.RejectsSemanticErrors
-6/6 Test: DiagnosticsTest.RejectsSemanticErrors
+6/12 Testing: DiagnosticsTest.RejectsSemanticErrors
+6/12 Test: DiagnosticsTest.RejectsSemanticErrors
 Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=DiagnosticsTest.RejectsSemanticErrors" "--gtest_also_run_disabled_tests"
 Directory: /home/larp/code/projects/compiler/build
-"DiagnosticsTest.RejectsSemanticErrors" start time: Dec 22 11:24 IST
+"DiagnosticsTest.RejectsSemanticErrors" start time: Dec 22 14:29 IST
 Output:
 ----------------------------------------------------------
 Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
@@ -148,8 +148,8 @@ Note: Google Test filter = DiagnosticsTest.RejectsSemanticErrors
 [----------] Global test environment set-up.
 [----------] 1 test from DiagnosticsTest
 [ RUN      ] DiagnosticsTest.RejectsSemanticErrors
-[       OK ] DiagnosticsTest.RejectsSemanticErrors (1 ms)
-[----------] 1 test from DiagnosticsTest (1 ms total)
+[       OK ] DiagnosticsTest.RejectsSemanticErrors (0 ms)
+[----------] 1 test from DiagnosticsTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (1 ms total)
@@ -158,8 +158,170 @@ Note: Google Test filter = DiagnosticsTest.RejectsSemanticErrors
 Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"DiagnosticsTest.RejectsSemanticErrors" end time: Dec 22 11:24 IST
+"DiagnosticsTest.RejectsSemanticErrors" end time: Dec 22 14:29 IST
 "DiagnosticsTest.RejectsSemanticErrors" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 22 11:24 IST
+7/12 Testing: Part2ControlFlow.IfElseAndElseIf
+7/12 Test: Part2ControlFlow.IfElseAndElseIf
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2ControlFlow.IfElseAndElseIf" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2ControlFlow.IfElseAndElseIf" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2ControlFlow.IfElseAndElseIf
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2ControlFlow
+[ RUN      ] Part2ControlFlow.IfElseAndElseIf
+[       OK ] Part2ControlFlow.IfElseAndElseIf (38 ms)
+[----------] 1 test from Part2ControlFlow (38 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (38 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"Part2ControlFlow.IfElseAndElseIf" end time: Dec 22 14:29 IST
+"Part2ControlFlow.IfElseAndElseIf" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/12 Testing: Part2ControlFlow.WhileLoopAndEarlyReturn
+8/12 Test: Part2ControlFlow.WhileLoopAndEarlyReturn
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2ControlFlow.WhileLoopAndEarlyReturn" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2ControlFlow.WhileLoopAndEarlyReturn" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2ControlFlow.WhileLoopAndEarlyReturn
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2ControlFlow
+[ RUN      ] Part2ControlFlow.WhileLoopAndEarlyReturn
+[       OK ] Part2ControlFlow.WhileLoopAndEarlyReturn (39 ms)
+[----------] 1 test from Part2ControlFlow (39 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (40 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"Part2ControlFlow.WhileLoopAndEarlyReturn" end time: Dec 22 14:29 IST
+"Part2ControlFlow.WhileLoopAndEarlyReturn" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/12 Testing: Part2FunctionsAndABI.RecursiveFibonacci
+9/12 Test: Part2FunctionsAndABI.RecursiveFibonacci
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2FunctionsAndABI.RecursiveFibonacci" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2FunctionsAndABI.RecursiveFibonacci" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2FunctionsAndABI.RecursiveFibonacci
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2FunctionsAndABI
+[ RUN      ] Part2FunctionsAndABI.RecursiveFibonacci
+[       OK ] Part2FunctionsAndABI.RecursiveFibonacci (41 ms)
+[----------] 1 test from Part2FunctionsAndABI (41 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (42 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"Part2FunctionsAndABI.RecursiveFibonacci" end time: Dec 22 14:29 IST
+"Part2FunctionsAndABI.RecursiveFibonacci" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/12 Testing: Part2FunctionsAndABI.SevenAndEightArgsStackAlignment
+10/12 Test: Part2FunctionsAndABI.SevenAndEightArgsStackAlignment
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2FunctionsAndABI.SevenAndEightArgsStackAlignment" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2FunctionsAndABI.SevenAndEightArgsStackAlignment" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2FunctionsAndABI.SevenAndEightArgsStackAlignment
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2FunctionsAndABI
+[ RUN      ] Part2FunctionsAndABI.SevenAndEightArgsStackAlignment
+[       OK ] Part2FunctionsAndABI.SevenAndEightArgsStackAlignment (43 ms)
+[----------] 1 test from Part2FunctionsAndABI (43 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (43 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.07 sec
+----------------------------------------------------------
+Test Passed.
+"Part2FunctionsAndABI.SevenAndEightArgsStackAlignment" end time: Dec 22 14:29 IST
+"Part2FunctionsAndABI.SevenAndEightArgsStackAlignment" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/12 Testing: Part2ExternLibc.PrintfAndStringsWork
+11/12 Test: Part2ExternLibc.PrintfAndStringsWork
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2ExternLibc.PrintfAndStringsWork" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2ExternLibc.PrintfAndStringsWork" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2ExternLibc.PrintfAndStringsWork
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2ExternLibc
+[ RUN      ] Part2ExternLibc.PrintfAndStringsWork
+[       OK ] Part2ExternLibc.PrintfAndStringsWork (37 ms)
+[----------] 1 test from Part2ExternLibc (37 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (38 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"Part2ExternLibc.PrintfAndStringsWork" end time: Dec 22 14:29 IST
+"Part2ExternLibc.PrintfAndStringsWork" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/12 Testing: Part2Diagnostics.RejectsInvalidControlFlowAndCalls
+12/12 Test: Part2Diagnostics.RejectsInvalidControlFlowAndCalls
+Command: "/home/larp/code/projects/compiler/build/x64c_tests" "--gtest_filter=Part2Diagnostics.RejectsInvalidControlFlowAndCalls" "--gtest_also_run_disabled_tests"
+Directory: /home/larp/code/projects/compiler/build
+"Part2Diagnostics.RejectsInvalidControlFlowAndCalls" start time: Dec 22 14:29 IST
+Output:
+----------------------------------------------------------
+Running main() from /usr/src/debug/gtest/googletest-1.18.0/googletest/src/gtest_main.cc
+Note: Google Test filter = Part2Diagnostics.RejectsInvalidControlFlowAndCalls
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Part2Diagnostics
+[ RUN      ] Part2Diagnostics.RejectsInvalidControlFlowAndCalls
+[       OK ] Part2Diagnostics.RejectsInvalidControlFlowAndCalls (1 ms)
+[----------] 1 test from Part2Diagnostics (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"Part2Diagnostics.RejectsInvalidControlFlowAndCalls" end time: Dec 22 14:29 IST
+"Part2Diagnostics.RejectsInvalidControlFlowAndCalls" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 14:29 IST

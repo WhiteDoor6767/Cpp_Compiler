@@ -1,0 +1,31 @@
+# CMake / Build directories
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+compile_commands.json
+Testing/
+
+# Compiled outputs and temporary assembly
+*.o
+*.obj
+*.a
+*.so
+*.out
+*.s
+a.out
+fib
+prog
+
+# Local scratch inputs 
+test.src
+
+# Editor / tooling artifacts
+.cache/
+.vscode/
+.idea/
+*.swp
+*~

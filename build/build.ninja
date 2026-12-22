@@ -85,9 +85,36 @@ build CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o: CXX_COMPILER__x64c_core_unsca
   OBJECT_FILE_DIR = CMakeFiles/x64c_core.dir/src
   TARGET_SUPPORT_DIR = CMakeFiles/x64c_core.dir
 
+build CMakeFiles/x64c_core.dir/src/opt.cpp.o: CXX_COMPILER__x64c_core_unscanned_Debug /home/larp/code/projects/compiler/src/opt.cpp || cmake_object_order_depends_target_x64c_core
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/x64c_core.dir/src/opt.cpp.o.d
+  FLAGS = -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
+  INCLUDES = -I/home/larp/code/projects/compiler/include
+  OBJECT_DIR = CMakeFiles/x64c_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/x64c_core.dir/src
+  TARGET_SUPPORT_DIR = CMakeFiles/x64c_core.dir
+
+build CMakeFiles/x64c_core.dir/src/regalloc.cpp.o: CXX_COMPILER__x64c_core_unscanned_Debug /home/larp/code/projects/compiler/src/regalloc.cpp || cmake_object_order_depends_target_x64c_core
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/x64c_core.dir/src/regalloc.cpp.o.d
+  FLAGS = -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
+  INCLUDES = -I/home/larp/code/projects/compiler/include
+  OBJECT_DIR = CMakeFiles/x64c_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/x64c_core.dir/src
+  TARGET_SUPPORT_DIR = CMakeFiles/x64c_core.dir
+
 build CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o: CXX_COMPILER__x64c_core_unscanned_Debug /home/larp/code/projects/compiler/src/codegen_x64.cpp || cmake_object_order_depends_target_x64c_core
   CONFIG = Debug
   DEP_FILE = CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o.d
+  FLAGS = -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
+  INCLUDES = -I/home/larp/code/projects/compiler/include
+  OBJECT_DIR = CMakeFiles/x64c_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/x64c_core.dir/src
+  TARGET_SUPPORT_DIR = CMakeFiles/x64c_core.dir
+
+build CMakeFiles/x64c_core.dir/src/jit.cpp.o: CXX_COMPILER__x64c_core_unscanned_Debug /home/larp/code/projects/compiler/src/jit.cpp || cmake_object_order_depends_target_x64c_core
+  CONFIG = Debug
+  DEP_FILE = CMakeFiles/x64c_core.dir/src/jit.cpp.o.d
   FLAGS = -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
   INCLUDES = -I/home/larp/code/projects/compiler/include
   OBJECT_DIR = CMakeFiles/x64c_core.dir
@@ -102,7 +129,7 @@ build CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o: CXX_COMPILER__x64c_core_un
 #############################################
 # Link the static library libx64c_core.a
 
-build libx64c_core.a: CXX_STATIC_LIBRARY_LINKER__x64c_core_Debug CMakeFiles/x64c_core.dir/src/lexer.cpp.o CMakeFiles/x64c_core.dir/src/parser.cpp.o CMakeFiles/x64c_core.dir/src/sema.cpp.o CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o
+build libx64c_core.a: CXX_STATIC_LIBRARY_LINKER__x64c_core_Debug CMakeFiles/x64c_core.dir/src/lexer.cpp.o CMakeFiles/x64c_core.dir/src/parser.cpp.o CMakeFiles/x64c_core.dir/src/sema.cpp.o CMakeFiles/x64c_core.dir/src/ir_lower.cpp.o CMakeFiles/x64c_core.dir/src/opt.cpp.o CMakeFiles/x64c_core.dir/src/regalloc.cpp.o CMakeFiles/x64c_core.dir/src/codegen_x64.cpp.o CMakeFiles/x64c_core.dir/src/jit.cpp.o
   CONFIG = Debug
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = CMakeFiles/x64c_core.dir
@@ -143,7 +170,7 @@ build x64c: CXX_EXECUTABLE_LINKER__x64c_Debug CMakeFiles/x64c.dir/src/main.cpp.o
   DEP_FILE = CMakeFiles/x64c.dir/link.d
   FLAGS = -g
   LINK_FLAGS = -fsanitize=address,undefined -Xlinker --dependency-file=CMakeFiles/x64c.dir/link.d
-  LINK_LIBRARIES = libx64c_core.a
+  LINK_LIBRARIES = libx64c_core.a  -ldl
   OBJECT_DIR = CMakeFiles/x64c.dir
   POST_BUILD = :
   PRE_LINK = :
@@ -348,6 +375,16 @@ build CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o: CXX_COMPILER__x64c_tests
   OBJECT_FILE_DIR = CMakeFiles/x64c_tests.dir/tests
   TARGET_SUPPORT_DIR = CMakeFiles/x64c_tests.dir
 
+build CMakeFiles/x64c_tests.dir/tests/part3_test.cpp.o: CXX_COMPILER__x64c_tests_unscanned_Debug /home/larp/code/projects/compiler/tests/part3_test.cpp || cmake_object_order_depends_target_x64c_tests
+  CONFIG = Debug
+  DEFINES = -DGTEST_LINKED_AS_SHARED_LIBRARY=1
+  DEP_FILE = CMakeFiles/x64c_tests.dir/tests/part3_test.cpp.o.d
+  FLAGS = -g -std=c++23 -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion -Werror -O1 -g3 -fno-omit-frame-pointer -fsanitize=address,undefined
+  INCLUDES = -I/home/larp/code/projects/compiler/include
+  OBJECT_DIR = CMakeFiles/x64c_tests.dir
+  OBJECT_FILE_DIR = CMakeFiles/x64c_tests.dir/tests
+  TARGET_SUPPORT_DIR = CMakeFiles/x64c_tests.dir
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target x64c_tests
@@ -356,12 +393,12 @@ build CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o: CXX_COMPILER__x64c_tests
 #############################################
 # Link the executable x64c_tests
 
-build x64c_tests x64c_tests_e3b0c442_tests.cmake | ${cmake_ninja_workdir}x64c_tests_e3b0c442_tests.cmake: CXX_EXECUTABLE_LINKER__x64c_tests_Debug CMakeFiles/x64c_tests.dir/tests/part1_test.cpp.o CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o | libx64c_core.a /usr/lib/libgtest_main.so.1.18.0 /usr/lib/libgtest.so.1.18.0 || libx64c_core.a
+build x64c_tests x64c_tests_e3b0c442_tests.cmake | ${cmake_ninja_workdir}x64c_tests_e3b0c442_tests.cmake: CXX_EXECUTABLE_LINKER__x64c_tests_Debug CMakeFiles/x64c_tests.dir/tests/part1_test.cpp.o CMakeFiles/x64c_tests.dir/tests/part2_test.cpp.o CMakeFiles/x64c_tests.dir/tests/part3_test.cpp.o | libx64c_core.a /usr/lib/libgtest_main.so.1.18.0 /usr/lib/libgtest.so.1.18.0 || libx64c_core.a
   CONFIG = Debug
   DEP_FILE = CMakeFiles/x64c_tests.dir/link.d
   FLAGS = -g
   LINK_FLAGS = -fsanitize=address,undefined -Xlinker --dependency-file=CMakeFiles/x64c_tests.dir/link.d
-  LINK_LIBRARIES = libx64c_core.a  /usr/lib/libgtest_main.so.1.18.0  /usr/lib/libgtest.so.1.18.0
+  LINK_LIBRARIES = libx64c_core.a  /usr/lib/libgtest_main.so.1.18.0  -ldl  /usr/lib/libgtest.so.1.18.0
   OBJECT_DIR = CMakeFiles/x64c_tests.dir
   POST_BUILD = cd /home/larp/code/projects/compiler/build && /usr/bin/cmake -P /home/larp/code/projects/compiler/build/x64c_tests_e3b0c442_discovery.cmake --
   PRE_LINK = :

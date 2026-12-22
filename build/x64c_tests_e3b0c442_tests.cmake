@@ -106,4 +106,49 @@ set_tests_properties([=[Part2Diagnostics.RejectsInvalidControlFlowAndCalls]=]
     SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
     
 )
-set(x64c_tests_TESTS [==[ArenaTest.MultiBlockAndAlignment]==] [==[LexerTest.MaximalMunchAndInvalidNumbers]==] [==[EndToEndTest.ArithmeticAndPrecedence]==] [==[EndToEndTest.LocalsShadowingAndComparisons]==] [==[EndToEndTest.ShortCircuitPreventsDivideByZero]==] [==[DiagnosticsTest.RejectsSemanticErrors]==] [==[Part2ControlFlow.IfElseAndElseIf]==] [==[Part2ControlFlow.WhileLoopAndEarlyReturn]==] [==[Part2FunctionsAndABI.RecursiveFibonacci]==] [==[Part2FunctionsAndABI.SevenAndEightArgsStackAlignment]==] [==[Part2ExternLibc.PrintfAndStringsWork]==] [==[Part2Diagnostics.RejectsInvalidControlFlowAndCalls]==])
+add_test([=[Part3Optimizer.ConstantFoldBranchPruneAndDCE]=]  /home/larp/code/projects/compiler/build/x64c_tests [==[--gtest_filter=Part3Optimizer.ConstantFoldBranchPruneAndDCE]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[Part3Optimizer.ConstantFoldBranchPruneAndDCE]=]
+  PROPERTIES
+    
+    DEF_SOURCE_LINE [==[/home/larp/code/projects/compiler/tests/part3_test.cpp:102]==]
+    WORKING_DIRECTORY [==[/home/larp/code/projects/compiler/build]==]
+    SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
+    
+)
+add_test([=[Part3Optimizer.CopyPropRespectsOverwrite]=]  /home/larp/code/projects/compiler/build/x64c_tests [==[--gtest_filter=Part3Optimizer.CopyPropRespectsOverwrite]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[Part3Optimizer.CopyPropRespectsOverwrite]=]
+  PROPERTIES
+    
+    DEF_SOURCE_LINE [==[/home/larp/code/projects/compiler/tests/part3_test.cpp:131]==]
+    WORKING_DIRECTORY [==[/home/larp/code/projects/compiler/build]==]
+    SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
+    
+)
+add_test([=[Part3RegAlloc.TwelveLiveVariablesTriggerSpillsSafely]=]  /home/larp/code/projects/compiler/build/x64c_tests [==[--gtest_filter=Part3RegAlloc.TwelveLiveVariablesTriggerSpillsSafely]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[Part3RegAlloc.TwelveLiveVariablesTriggerSpillsSafely]=]
+  PROPERTIES
+    
+    DEF_SOURCE_LINE [==[/home/larp/code/projects/compiler/tests/part3_test.cpp:144]==]
+    WORKING_DIRECTORY [==[/home/larp/code/projects/compiler/build]==]
+    SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
+    
+)
+add_test([=[Part3Jit.LoopsRecursionSignedDivAndEightArgs]=]  /home/larp/code/projects/compiler/build/x64c_tests [==[--gtest_filter=Part3Jit.LoopsRecursionSignedDivAndEightArgs]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[Part3Jit.LoopsRecursionSignedDivAndEightArgs]=]
+  PROPERTIES
+    
+    DEF_SOURCE_LINE [==[/home/larp/code/projects/compiler/tests/part3_test.cpp:175]==]
+    WORKING_DIRECTORY [==[/home/larp/code/projects/compiler/build]==]
+    SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
+    
+)
+add_test([=[Part3Jit.ExternPrintfInsideMmapJit]=]  /home/larp/code/projects/compiler/build/x64c_tests [==[--gtest_filter=Part3Jit.ExternPrintfInsideMmapJit]==] --gtest_also_run_disabled_tests)
+set_tests_properties([=[Part3Jit.ExternPrintfInsideMmapJit]=]
+  PROPERTIES
+    
+    DEF_SOURCE_LINE [==[/home/larp/code/projects/compiler/tests/part3_test.cpp:203]==]
+    WORKING_DIRECTORY [==[/home/larp/code/projects/compiler/build]==]
+    SKIP_REGULAR_EXPRESSION [==[\[  SKIPPED \]]==]
+    
+)
+set(x64c_tests_TESTS [==[ArenaTest.MultiBlockAndAlignment]==] [==[LexerTest.MaximalMunchAndInvalidNumbers]==] [==[EndToEndTest.ArithmeticAndPrecedence]==] [==[EndToEndTest.LocalsShadowingAndComparisons]==] [==[EndToEndTest.ShortCircuitPreventsDivideByZero]==] [==[DiagnosticsTest.RejectsSemanticErrors]==] [==[Part2ControlFlow.IfElseAndElseIf]==] [==[Part2ControlFlow.WhileLoopAndEarlyReturn]==] [==[Part2FunctionsAndABI.RecursiveFibonacci]==] [==[Part2FunctionsAndABI.SevenAndEightArgsStackAlignment]==] [==[Part2ExternLibc.PrintfAndStringsWork]==] [==[Part2Diagnostics.RejectsInvalidControlFlowAndCalls]==] [==[Part3Optimizer.ConstantFoldBranchPruneAndDCE]==] [==[Part3Optimizer.CopyPropRespectsOverwrite]==] [==[Part3RegAlloc.TwelveLiveVariablesTriggerSpillsSafely]==] [==[Part3Jit.LoopsRecursionSignedDivAndEightArgs]==] [==[Part3Jit.ExternPrintfInsideMmapJit]==])

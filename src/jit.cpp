@@ -298,6 +298,9 @@ void JitModule::release() noexcept {
     }
 }
 
+#if defined(__clang__)
+__attribute__((no_sanitize("function")))
+#endif
 int64_t JitModule::run_main() const {
     assert(mem_ != nullptr && "cannot run uninitialized JitModule");
     const auto addr = reinterpret_cast<uintptr_t>(mem_) + main_offset_;

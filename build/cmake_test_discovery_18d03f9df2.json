@@ -1,5 +1,5 @@
 {
-  "tests": 12,
+  "tests": 17,
   "name": "AllTests",
   "testsuites": [
     {
@@ -107,6 +107,49 @@
           "name": "RejectsInvalidControlFlowAndCalls",
           "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part2_test.cpp",
           "line": 214
+        }
+      ]
+    },
+    {
+      "name": "Part3Optimizer",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "ConstantFoldBranchPruneAndDCE",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part3_test.cpp",
+          "line": 102
+        },
+        {
+          "name": "CopyPropRespectsOverwrite",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part3_test.cpp",
+          "line": 131
+        }
+      ]
+    },
+    {
+      "name": "Part3RegAlloc",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "TwelveLiveVariablesTriggerSpillsSafely",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part3_test.cpp",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "name": "Part3Jit",
+      "tests": 2,
+      "testsuite": [
+        {
+          "name": "LoopsRecursionSignedDivAndEightArgs",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part3_test.cpp",
+          "line": 175
+        },
+        {
+          "name": "ExternPrintfInsideMmapJit",
+          "file": "\/home\/larp\/code\/projects\/compiler\/tests\/part3_test.cpp",
+          "line": 203
         }
       ]
     }

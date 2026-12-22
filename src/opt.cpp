@@ -213,10 +213,13 @@ bool fold_constants_and_algebra(IRFunction& fn, OptStats& stats) {
 }
 
 VReg resolve_copy(const std::unordered_map<VReg, VReg>& copies, VReg v) noexcept {
-    while (auto it = copies.find(v); it != copies.end() && it->second != v) {
+    while (true) {
+        auto it = copies.find(v);
+        if (it == copies.end() || it->second == v) {
+            return v;
+        }
         v = it->second;
     }
-    return v;
 }
 
 bool propagate_copies(IRFunction& fn, OptStats& stats) {
@@ -311,17 +314,19 @@ bool prune_unreachable_blocks(IRFunction& fn, OptStats& stats) {
         }
     }
 
+    const size_t reachable_count = static_cast<size_t>(std::ranges::count(reachable, true));
+    if (reachable_count == fn.blocks.size()) {
+        return false;
+    }
+
     std::vector<BlockId> remap(fn.blocks.size(), kInvalidBlock);
     std::vector<BasicBlock> kept;
+    kept.reserve(reachable_count);
     for (size_t i = 0; i < fn.blocks.size(); ++i) {
         if (reachable[i]) {
             remap[i] = static_cast<BlockId>(kept.size());
             kept.push_back(std::move(fn.blocks[i]));
         }
-    }
-
-    if (kept.size() == fn.blocks.size()) {
-        return false;
     }
 
     stats.dead_blocks_removed += (fn.blocks.size() - kept.size());
